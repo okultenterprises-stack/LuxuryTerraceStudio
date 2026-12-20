@@ -207,16 +207,15 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
 <section class="band terrace" id="terrace">
   <div class="wrap tgrid">
     <div class="tframe" id="tframe">
-      <img src="img/terrace-day.jpg" alt="Terrace by day under the green pergola" class="on">
+      <img src="img/sitout.jpg" alt="Terrace by day under the green pergola" class="on">
       <img src="img/hero-sunset.jpg" alt="Terrace at sunset">
-      <img src="img/terrace-night.jpg" alt="Terrace at night under fairy lights">
     </div>
     <div>
-      <h2>One terrace, three moods</h2>
-      <p class="lead">Slide through the day and see how the rooftop changes. The terrace is for your use only, with a green pergola, palms, a shaded sit-out and a view over the trees.</p>
+      <h2>One terrace, day to sunset</h2>
+      <p class="lead">Slide to see the rooftop by day and at sunset. The terrace is for your use only, with a green pergola, palms, a shaded sit-out and a view over the trees.</p>
       <div class="clock">
-        <input type="range" id="clock" min="0" max="2" step="1" value="0" aria-label="Time of day">
-        <div class="ticks"><button data-i="0" class="on">☀ Morning</button><button data-i="1">Sunset</button><button data-i="2">Night</button></div>
+        <input type="range" id="clock" min="0" max="1" step="1" value="0" aria-label="Time of day">
+        <div class="ticks"><button data-i="0" class="on">☀ Day</button><button data-i="1">Sunset</button></div>
       </div>
       <p class="mood" id="mood"></p>
       <a class="btn primary" href="#party">Plan a terrace party</a>
@@ -304,7 +303,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
 </section>
 
 <section class="close">
-  <img src="img/terrace-night.jpg" alt="">
+  <img src="img/hero-sunset.jpg" alt="">
   <div class="in">
     <h2>Your evening on the terrace is waiting</h2>
     <p>Pick your dates on Airbnb to see prices.</p>
@@ -322,11 +321,11 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
 {
 const $=s=>document.querySelector(s);
 const rooms=[
- {k:'Bedroom',t:'The bedroom',d:'A king bed against a teal accent wall with a padded mustard headboard, under soft cove lighting. A marble window seat runs along the window, and the kitchen and bathroom are attached to the bedroom.',l:['King-size storage bed','Window seat that takes an extra mattress for a third guest','Split AC and wall-mounted TV','Wardrobes and a bedside table'],img:[['bedroom.jpg','Bedroom with king bed, AC and TV'],['bedroom-2.jpg','King bed with padded headboard']]},
+ {k:'Bedroom',t:'The bedroom',d:'A king bed against a teal accent wall with a padded mustard headboard. A marble window seat runs along the window, and the kitchen and bathroom are attached to the bedroom.',l:['King-size storage bed','Window seat that takes an extra mattress for a third guest','Split AC and wall-mounted TV','Wardrobes and a bedside table'],img:[['bedroom.jpg','Bedroom with king bed, AC and TV'],['bedroom-2.jpg','King bed with padded headboard']]},
  {k:'Kitchen',t:'Your own kitchen',d:'A bright modular kitchen in blush pink, with a granite counter and a window over the trees.',l:['Two-burner gas stove and sink','Double-door fridge'],img:[['kitchen.jpg','Pink modular kitchen in morning light']]},
  {k:'Bathroom',t:'The bathroom',d:'Marble-look walls, a shower and a backlit mirror.',l:['Shower','Backlit mirror and basin'],img:[['bathroom.jpg','Bathroom with shower and backlit mirror']]}
 ];
-const all=[['hero-sunset.jpg','Terrace at sunset'],['terrace-day.jpg','Terrace by day'],['terrace-night.jpg','Terrace at night'],['sitout.jpg','Sit-out on the terrace'],...rooms.flatMap(r=>r.img)];
+const all=[['hero-sunset.jpg','Terrace at sunset'],['sitout.jpg','Sit-out on the terrace'],...rooms.flatMap(r=>r.img)];
 let room=0,shot=0,front=$('#stageA'),back=$('#stageB');
 $('#tabs').innerHTML=rooms.map((r,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}">${r.k}</button>`).join('');
 function show(){const r=rooms[room],[f,a]=r.img[shot];back.src='img/'+f;back.alt=a;back.classList.remove('out');front.classList.add('out');[front,back]=[back,front];
@@ -339,7 +338,7 @@ $('#stage').addEventListener('click',()=>openLb(all.findIndex(a=>a[0]==rooms[roo
 show();
 
 // terrace clock
-const moods=['Morning sun through the pergola. Bring your chai and newspaper out here.','Golden hour: the sky turns pink and the city glows. This is the best photo spot in West Delhi.','Fairy lights, lanterns and a cool breeze. The terrace becomes your private lounge.'];
+const moods=['Sun through the green pergola. Bring your chai out here.','Golden hour: the sky turns pink over the trees. A lovely time for photos.'];
 const tImgs=document.querySelectorAll('#tframe img'),ticks=document.querySelectorAll('.ticks button');
 function setT(i){tImgs.forEach((im,j)=>im.classList.toggle('on',j==i));ticks.forEach((b,j)=>b.classList.toggle('on',j==i));$('#clock').value=i;$('#mood').textContent=moods[i];
  $('#terrace').style.background=['#13234a','#2b1f3f','#070e22'][i];}
