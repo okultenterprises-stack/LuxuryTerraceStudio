@@ -4,404 +4,121 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Luxury Terrace Studio</title>
-<meta name="description" content="A cosy studio in West Delhi with a private terrace for up to 3 guests. Terrace parties for up to 20. Book on Airbnb.">
+<meta name="description" content="A cosy studio with a private rooftop terrace in West Delhi. Sleeps 3. Terrace parties for up to 20. Book on Airbnb.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm, inviting, a little festive — a host showing you round.
-   IDEA: the terrace's day: sky changes from blue to sunset to fairy-lit night.
-   PICTURE: the real terrace photos, switchable by time of day; room tour beside it.
-   COLOUR and TYPE: teal accent wall + mustard headboard + sunset orange; Gloock + Manrope.
-   LAYOUT: full-bleed hero, then tour, terrace clock, party planner, reviews, find us. */
-:root{color-scheme:dark;--bg:#0b1530;--ink:#f5efe6;--soft:#aeb6cb;--teal:#f4a340;--teal2:#101c3c;--must:#f4a340;--sun:#f4a340;--card:#14224a;--line:#26356a}
-:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-img{display:block;max-width:100%}
-h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
-h2{font-size:clamp(30px,4.2vw,46px)}h3{font-size:22px}
-p{margin:.6em 0;max-width:62ch}
+:root{color-scheme:dark;--bg:#0b1530;--card:#14224a;--line:#26356a;--ink:#f5efe6;--soft:#aeb6cb;--gold:#f4a340}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif}
+img{display:block;width:100%}
 a{color:inherit}
-.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.lead{color:var(--soft);font-size:17px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:700 16px Manrope,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
-.btn:hover{transform:translateY(-2px)}.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.btn.primary{background:var(--sun);color:#1b0f06}.btn.ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(6px)}
-.btn.teal{background:transparent;color:var(--sun);border:2px solid var(--sun)}
-/* nav */
-nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);transition:background .3s,box-shadow .3s}
-nav.solid{background:var(--bg);box-shadow:0 1px 0 var(--line)}
-nav .logo{font-family:Gloock,serif;font-size:clamp(25px,3.2vw,36px);line-height:1.1;color:#fff;text-decoration:none;text-shadow:0 2px 12px rgba(0,0,0,.4)}nav.solid .logo{text-shadow:none}nav.solid .logo{color:var(--ink)}
-nav .links{display:flex;gap:20px;font-weight:500}nav .links a{color:#fff;text-decoration:none}nav.solid .links a{color:var(--ink)}
-nav .btn{min-height:42px;padding:0 18px}
-@media(max-width:820px){nav .links{display:none}}
-/* hero */
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%;animation:drift 22s ease-in-out infinite alternate}
-@keyframes drift{to{transform:scale(1.08)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,30,.35) 0,transparent 30%,rgba(10,15,25,.82) 100%)}
-.hero .in{position:relative;z-index:1;padding:0 max(5vw,16px) clamp(40px,8vh,90px);max-width:1240px;margin:0 auto;width:100%}
-.hero h1{font-size:clamp(44px,8vw,96px);line-height:1}
-.hero p{font-size:clamp(17px,2vw,20px);color:#f6e9d8}
-.badges{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
-.badges span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:500}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-/* facts */
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:28px}
-.fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
-.fact svg{width:30px;height:30px;stroke:var(--teal);fill:none;stroke-width:1.6}
-:root[data-theme=dark] .fact svg{stroke:var(--must)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fact svg{stroke:var(--must)}}
-.fact b{display:block;font-size:18px;margin-top:6px}.fact small{color:var(--soft);font-size:14px}
-/* tour */
-.tour{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:32px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--sun);border-color:var(--sun);color:#111}
-.stage{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;background:var(--teal2);cursor:zoom-in}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .8s}
-.stage img.out{opacity:0;transform:scale(1.04)}
-.stage .count{position:absolute;right:14px;bottom:14px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:4px 12px;border-radius:999px}
-.dots{display:flex;gap:8px;margin-top:12px}.dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
-.dots button::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--line)}.dots button[aria-current=true]::after{background:var(--sun);width:26px;border-radius:6px}
-.tour ul{padding-left:18px;margin:12px 0 0}.tour li{margin:4px 0}
-@media(max-width:760px){.tour{grid-template-columns:1fr}}
-/* terrace clock */
-.terrace{background:#070e22;color:#f3ede2}
-.terrace .lead{color:#c5cbd6}
-.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
-.tframe{position:relative;aspect-ratio:3/4;max-height:78vh;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-.tframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+h1,h2{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.15}
+h2{font-size:clamp(26px,4vw,36px);margin-bottom:14px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,21,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+nav b{font-family:Gloock,Georgia,serif;font-weight:400;font-size:20px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--gold)}
+.btn.gold{background:var(--gold);color:#1a1206}
+.btn.line{color:var(--gold)}
+.hero{position:relative;height:78vh;min-height:460px}
+.hero img{height:100%;object-fit:cover}
+.hero .in{position:absolute;inset:auto 0 0 0;padding:40px 20px;background:linear-gradient(transparent,rgba(11,21,48,.95))}
+.hero h1{font-size:clamp(34px,6vw,58px);margin-bottom:8px}
+.hero p{color:var(--ink);margin-bottom:18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.lead{color:var(--soft);margin-bottom:22px}
+.amen{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}
+.amen li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gal img{aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+@media(max-width:640px){.gal{grid-template-columns:1fr}}
+.tframe{position:relative;aspect-ratio:4/5;max-width:520px;border-radius:20px;overflow:hidden}
+.tframe img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
 .tframe img.on{opacity:1}
-.clock{margin-top:22px}
-.clock input{width:100%;accent-color:var(--sun);height:44px}
-.clock .ticks{display:flex;justify-content:space-between;font-size:14px;color:#c5cbd6}
-.clock .ticks button{background:none;border:0;color:inherit;font:600 14px Manrope,sans-serif;min-height:44px;cursor:pointer}
-.clock .ticks button.on{color:var(--sun)}
-.mood{margin-top:14px;min-height:3.4em;font-size:17px}
-@media(max-width:760px){.tgrid{grid-template-columns:1fr}.tframe{aspect-ratio:4/5}}
-/* party */
-.party{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:28px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,30px)}
-.big{font-family:Gloock,serif;font-size:clamp(44px,6vw,64px);line-height:1;color:var(--sun)}
-.seats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin:18px 0}
-.seats i{aspect-ratio:1;border-radius:50%;background:var(--line);transition:background .25s,transform .25s}
-.seats i.on{background:var(--teal);transform:scale(1.05)}
-:root[data-theme=dark] .seats i.on{background:var(--must)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seats i.on{background:var(--must)}}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
-.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px Manrope,sans-serif;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b0f06}
-label{font-weight:600;display:block;margin-top:10px}
-input[type=date]{font:16px Manrope,sans-serif;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;max-width:260px}
-.msg{white-space:pre-wrap;background:var(--teal2);border-radius:16px;padding:16px;font-size:15px;margin:14px 0}
-.rules{list-style:none;padding:0;margin:14px 0 0}.rules li{padding:10px 0;border-top:1px solid var(--line);display:flex;gap:10px}
-.rules li span{color:var(--sun);font-weight:700}
-.note{font-size:13px;color:var(--soft)}
-@media(max-width:760px){.party{grid-template-columns:1fr}}
-/* gallery */
-.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:24px;scrollbar-width:thin}
-.strip button{flex:0 0 min(78vw,340px);scroll-snap-align:start;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/4;background:var(--teal2)}
-.strip img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.strip button:hover img{transform:scale(1.05)}
-.arrows{display:flex;gap:10px}.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
-.ghead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
-/* reviews */
-.rev{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}
-.score{font-family:Gloock,serif;font-size:clamp(72px,11vw,120px);line-height:1;color:var(--teal)}
-:root[data-theme=dark] .score{color:var(--must)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .score{color:var(--must)}}
-.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.6em;gap:12px;align-items:center;margin:10px 0}
-.bar div{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.bar div i{display:block;height:100%;width:0;background:var(--sun);border-radius:6px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.bar span:last-child{text-align:right;font-weight:700}
-@media(max-width:760px){.rev{grid-template-columns:1fr}}
-/* faq */
-details{border-top:1px solid var(--line);padding:6px 0}details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:700;font-size:17px;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
-summary::after{content:"+";font-size:24px;color:var(--sun);transition:transform .3s}details[open] summary::after{transform:rotate(45deg)}
-summary::-webkit-details-marker{display:none}
-.find{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
-@media(max-width:760px){.find{grid-template-columns:1fr}}
-/* closing */
-.close{position:relative;color:#fff;text-align:center;overflow:hidden}
-.close img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.close::after{content:"";position:absolute;inset:0;background:rgba(8,14,26,.62)}
-.close .in{position:relative;z-index:1;padding:clamp(80px,14vw,160px) 16px}
-.close h2{font-size:clamp(36px,6vw,64px)}.close p{margin:14px auto 26px;color:#e8e2d6}
-footer{padding:26px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
-/* lightbox + sticky */
-.lb{position:fixed;inset:0;z-index:50;background:rgba(5,8,12,.94);display:none;align-items:center;justify-content:center}
-.lb.open{display:flex}.lb img{max-width:92vw;max-height:84vh;border-radius:12px}
-.lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:24px;cursor:pointer}
-.lb .x{top:16px;right:16px}.lb .p{left:12px;top:50%}.lb .n{right:12px;top:50%}
-.lb figcaption{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#ddd;font-size:15px}
-.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 10px 10px 16px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
-.sticky small{display:block;color:var(--soft);font-size:13px}
-@media(max-width:700px){.sticky.show{display:flex}}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.seen{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
-
-
-/* quiz */
-.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:26px}
-.q{margin-bottom:18px}.q b{display:block;margin-bottom:6px}
-.result{background:var(--sun);color:#111;border-radius:24px;padding:clamp(20px,3vw,32px)}
-.result h3{font-size:clamp(24px,3vw,32px)}.result ul{padding-left:20px}.result li{margin:8px 0}
-.result .note{color:#3a2210}.result .btn.primary{background:#0b1530;color:#f4a340}
-@media(max-width:760px){.quiz{grid-template-columns:1fr}}
+.tabs{display:flex;gap:10px;margin:16px 0 0}
+.tabs button{font:inherit;font-weight:700;background:none;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 20px;cursor:pointer}
+.tabs button.on{color:#1a1206;background:var(--gold);border-color:var(--gold)}
+.party p{color:var(--soft);margin-bottom:20px}
+footer{padding:36px 0 48px;color:var(--soft);font-size:14px;text-align:center}
+footer .btns{justify-content:center;margin-bottom:16px}
 </style>
 </head>
 <body>
 
-<nav id="nav">
-  <a class="logo" href="#top">Luxury Terrace Studio</a>
-  <div class="links"><a href="#tour">The studio</a><a href="#terrace">Terrace</a><a href="#party">Parties</a><a href="#quiz">Plan your stay</a><a href="#reviews">Reviews</a><a href="#find">Location</a></div>
-  <a class="btn primary" href="https://www.airbnb.com/h/luxuryterracestudio" target="_blank" rel="noopener">Book</a>
-</nav>
+<nav><div class="wrap"><b>Luxury Terrace Studio</b><a class="btn gold" href="https://www.airbnb.com/h/luxuryterracestudio" target="_blank" rel="noopener">Book</a></div></nav>
 
-<header class="hero" id="top">
-  <img id="heroImg" src="img/hero-sunset-v2.jpg" alt="Private terrace with pergola, palms and a Delhi sunset">
-  <div class="in">
-    <h1>The sky is your<br>living room.</h1>
+<header class="hero">
+  <img src="img/hero-sunset-v2.jpg" alt="Private rooftop terrace at sunset">
+  <div class="in wrap">
+    <h1>Luxury Terrace Studio</h1>
     <p>A cosy studio with a private rooftop terrace in West Delhi.</p>
-    <div class="badges"><span>★ 4.83 · 30 reviews</span><span>Guest favourite</span><span>Sleeps 3</span><span>Terrace parties up to 20</span></div>
-    <div class="cta">
-      <a class="btn primary" href="https://www.airbnb.com/h/luxuryterracestudio" target="_blank" rel="noopener">Check dates on Airbnb</a>
-      <a class="btn ghost" href="#terrace">See the terrace</a>
+    <div class="btns">
+      <a class="btn gold" href="https://www.airbnb.com/h/luxuryterracestudio" target="_blank" rel="noopener">Book on Airbnb</a>
+      <a class="btn line" href="https://wa.me/919811683454" target="_blank" rel="noopener">WhatsApp</a>
     </div>
-
   </div>
 </header>
 
-<section class="band" id="tour">
+<section>
   <div class="wrap">
-    <h2 class="reveal">Inside the studio</h2>
-    <p class="lead reveal">Warm, comfortable and all yours.</p>
-    <div class="facts reveal">
-      <div class="fact"><svg viewBox="0 0 32 32"><circle cx="11" cy="10" r="4"/><circle cx="22" cy="11" r="3"/><path d="M3 26c0-5 4-8 8-8s8 3 8 8M18 26c0-4 2-7 5-7s6 3 6 7"/></svg><b>Up to 3 guests</b><small>King bed + window-seat mattress</small></div>
-      <div class="fact"><svg viewBox="0 0 32 32"><path d="M4 22h24M6 22V12h20v10M6 26v-4M26 26v-4M9 12V8h14v4"/></svg><b>1 king bed</b><small>Storage bed, soft linen</small></div>
-      <div class="fact"><svg viewBox="0 0 32 32"><path d="M5 16h22v3a7 7 0 0 1-7 7h-8a7 7 0 0 1-7-7zM9 16V7a3 3 0 0 1 6 0"/></svg><b>Private bath</b><small>Attached to the room</small></div>
-      <div class="fact"><svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="24" rx="2"/><path d="M6 14h20M10 9h3"/></svg><b>Own kitchen</b><small>Stove and fridge</small></div>
-      <div class="fact"><svg viewBox="0 0 32 32"><path d="M4 12a17 17 0 0 1 24 0M8 16a11 11 0 0 1 16 0M12 20a5 5 0 0 1 8 0"/><circle cx="16" cy="24" r="1.5"/></svg><b>AC + TV</b><small>In the room</small></div>
-      <div class="fact"><svg viewBox="0 0 32 32"><rect x="8" y="4" width="16" height="24" rx="2"/><path d="M13 12l3-3 3 3M13 20l3 3 3-3"/></svg><b>Parking</b><small>Free on the premises</small></div>
-      <div class="fact"><svg viewBox="0 0 32 32"><rect x="7" y="4" width="18" height="24" rx="2"/><circle cx="16" cy="17" r="6"/><path d="M7 9h18"/></svg><b>Washing machine</b><small>Handy for longer stays</small></div>
-    </div>
+    <h2>About</h2>
+    <p class="lead">Warm, comfortable and all yours. Sleeps 3. Near RBI Enclave District Park.</p>
+    <ul class="amen">
+      <li>King Bed</li><li>Private Bathroom</li><li>Kitchen (Stove, Fridge)</li><li>Washing Machine</li><li>AC</li><li>TV</li><li>Free Parking</li>
+    </ul>
+  </div>
+</section>
 
-    <div class="tour">
-      <div class="reveal">
-        <div class="tabs" role="tablist" id="tabs"></div>
-        <div class="stage" id="stage" title="Tap to enlarge"><img id="stageA" alt=""><img id="stageB" class="out" alt=""><span class="count" id="count"></span></div>
-        <div class="dots" id="dots"></div>
-      </div>
-      <div class="reveal">
-        <h3 id="roomTitle"></h3>
-        <p id="roomText"></p>
-        <ul id="roomList"></ul>
-      </div>
+<section>
+  <div class="wrap">
+    <h2>Photos</h2>
+    <div class="gal">
+      <img src="img/bedroom-2-v2.jpg" alt="Bedroom with king bed" loading="lazy">
+      <img src="img/bedroom-v2.jpg" alt="Bedroom with AC and TV" loading="lazy">
+      <img src="img/kitchen-v2.jpg" alt="Kitchen" loading="lazy">
+      <img src="img/bathroom-v2.jpg" alt="Bathroom" loading="lazy">
+      <img src="img/sitout-v2.jpg" alt="Terrace sit-out by day" loading="lazy">
+      <img src="img/hero-sunset-v2.jpg" alt="Terrace at sunset" loading="lazy">
     </div>
   </div>
 </section>
 
-<section class="band terrace" id="terrace">
-  <div class="wrap tgrid">
-    <div class="tframe" id="tframe">
-      <img src="img/sitout-v2.jpg" alt="Terrace by day under the green pergola" class="on">
+<section>
+  <div class="wrap">
+    <h2>Terrace</h2>
+    <div class="tframe">
+      <img src="img/sitout-v2.jpg" alt="Terrace by day" class="on">
       <img src="img/hero-sunset-v2.jpg" alt="Terrace at sunset">
     </div>
-    <div>
-      <h2>One terrace, day to sunset</h2>
-      <p class="lead">Slide to see the rooftop by day and at sunset. The terrace is for your use only, with a green pergola, palms, a shaded sit-out and a view over the trees.</p>
-      <div class="clock">
-        <input type="range" id="clock" min="0" max="1" step="1" value="0" aria-label="Time of day">
-        <div class="ticks"><button data-i="0" class="on">☀ Day</button><button data-i="1">Sunset</button></div>
-      </div>
-      <p class="mood" id="mood"></p>
-      <a class="btn primary" href="#party">Plan a terrace party</a>
-    </div>
+    <div class="tabs"><button class="on" data-i="0">Day</button><button data-i="1">Sunset</button></div>
   </div>
 </section>
 
-<section class="band" id="party">
+<section class="party">
   <div class="wrap">
-    <h2 class="reveal">Host a terrace party for up to 20</h2>
-    <p class="lead reveal">Birthdays, anniversaries and get-togethers under the lights. The terrace can be booked for small private parties at an extra cost.</p>
-    <div class="party">
-      <div class="panel reveal">
-        <label for="guests">How many guests?</label>
-        <div class="big"><span id="gOut">10</span> <span style="font-size:.4em;color:var(--soft)">of 20</span></div>
-        <input type="range" id="guests" min="2" max="20" value="10" style="width:100%;accent-color:var(--sun);height:44px">
-        <div class="seats" id="seats" aria-hidden="true"></div>
-        <label>What's the occasion?</label>
-        <div class="chips" id="occ"></div>
-        <label for="date">Preferred date</label>
-        <input type="date" id="date">
-      </div>
-      <div class="panel reveal">
-        <h3>Your enquiry</h3>
-        <p class="note">We've written your message. Send it to Samar on WhatsApp, or copy it into Airbnb.</p>
-        <div class="msg" id="msg" aria-live="polite"></div>
-        <div class="cta">
-          <a class="btn primary" id="wa" href="https://wa.me/919811683454" target="_blank" rel="noopener">Send on WhatsApp</a>
-          <button class="btn teal" id="copy">Copy message</button>
-        </div>
-        <p class="note" style="margin-top:10px">WhatsApp: +91 98116 83454 · or message us on <a href="https://www.airbnb.com/h/luxuryterracestudio" target="_blank" rel="noopener">Airbnb</a></p>
-        <div>
-        </div>
-        <ul class="rules">
-          <li><span>20</span>Maximum guests on the terrace</li>
-          <li><span>11 pm</span>Music ends at 11 pm, out of respect for the neighbours</li>
-          <li><span>₹</span>Extra charge for the terrace; ask us for a quote</li>
-        </ul>
-      </div>
-    </div>
+    <h2>Terrace Parties</h2>
+    <p>Up to 20 guests. Music till 11 pm. Extra charge, ask us on WhatsApp.</p>
+    <a class="btn line" href="https://wa.me/919811683454" target="_blank" rel="noopener">WhatsApp</a>
   </div>
 </section>
 
-<section class="band" id="quiz" style="padding-top:0">
+<footer>
   <div class="wrap">
-    <h2 class="reveal">Plan your stay in three taps</h2>
-    <div class="quiz">
-      <div class="reveal" id="qs"></div>
-      <div class="result reveal" aria-live="polite"><h3 id="rT"></h3><ul id="rL"></ul><a class="btn primary" href="#top">Pick your dates</a></div>
+    <div class="btns">
+      <a class="btn gold" href="https://www.airbnb.com/h/luxuryterracestudio" target="_blank" rel="noopener">Book on Airbnb</a>
+      <a class="btn line" href="https://wa.me/919811683454" target="_blank" rel="noopener">WhatsApp +91 98116 83454</a>
     </div>
+    Luxury Terrace Studio · West Delhi
   </div>
-</section>
-
-<section class="band" style="background:var(--teal2)">
-  <div class="wrap">
-    <div class="ghead"><h2>Look around</h2><div class="arrows"><button id="gp" aria-label="Previous photos">‹</button><button id="gn" aria-label="Next photos">›</button></div></div>
-    <div class="strip" id="strip"></div>
-  </div>
-</section>
-
-<section class="band" id="reviews">
-  <div class="wrap rev">
-    <div class="reveal">
-      <div class="score">4.83</div>
-      <h3>Guest favourite on Airbnb</h3>
-      <p class="lead">Rated by 30 guests. Guests give it top marks for accuracy, check-in and communication.</p>
-      <p class="note">Ratings as shown on Airbnb, November 2026.</p>
-    </div>
-    <div class="reveal" id="bars"></div>
-  </div>
-</section>
-
-<section class="band" id="find" style="padding-top:0">
-  <div class="wrap find">
-    <div class="reveal">
-      <h2>Find us in West Delhi</h2>
-      <p class="lead">A quiet residential pocket, a 5-minute walk from RBI Enclave District Park, which is good for a morning walk. Airbnb shares the exact address once you book.</p>
-      <img src="img/sitout-v2.jpg" alt="Sit-out on the terrace with two chairs" style="border-radius:22px;margin-top:18px;aspect-ratio:4/3;object-fit:cover;width:100%">
-    </div>
-    <div class="reveal">
-      <h2 style="margin-bottom:12px">Good to know</h2>
-      <div id="faq"></div>
-    </div>
-  </div>
-</section>
-
-<section class="close">
-  <img src="img/hero-sunset-v2.jpg" alt="">
-  <div class="in">
-    <h2>Your evening on the terrace is waiting</h2>
-    <p>Pick your dates on Airbnb to see prices.</p>
-    <a class="btn primary" href="https://www.airbnb.com/h/luxuryterracestudio" target="_blank" rel="noopener">Book on Airbnb</a>
-  </div>
-</section>
-
-<footer>Luxury Terrace Studio · West Delhi · Hosted by Samar · WhatsApp <a href="https://wa.me/919811683454" target="_blank" rel="noopener">+91 98116 83454</a> · Bookings through <a href="https://www.airbnb.com/h/luxuryterracestudio" target="_blank" rel="noopener">Airbnb</a></footer>
-
-<div class="sticky" id="sticky"><div><b>Luxury Terrace Studio</b><small>★ 4.83 · Sleeps 3</small></div><a class="btn primary" href="https://www.airbnb.com/h/luxuryterracestudio" target="_blank" rel="noopener">Check dates</a></div>
-
-<figure class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption><button class="x" id="lbX" aria-label="Close">×</button><button class="p" id="lbP" aria-label="Previous">‹</button><button class="n" id="lbN" aria-label="Next">›</button></figure>
+</footer>
 
 <script>
-{
-const $=s=>document.querySelector(s);
-const rooms=[
- {k:'Bedroom',t:'The bedroom',d:'A king bed against a teal accent wall with a padded mustard headboard. A marble window seat runs along the window, and the kitchen and bathroom are attached to the bedroom.',l:['King-size storage bed','Window seat that takes an extra mattress for a third guest','Split AC and wall-mounted TV','Wardrobes and a bedside table'],img:[['bedroom-v2.jpg','Bedroom with king bed, AC and TV'],['bedroom-2-v2.jpg','King bed with padded headboard']]},
- {k:'Kitchen',t:'Your own kitchen',d:'A bright modular kitchen in blush pink, with a granite counter and a window over the trees.',l:['Two-burner gas stove and sink','Double-door fridge'],img:[['kitchen-v2.jpg','Pink modular kitchen in morning light']]},
- {k:'Bathroom',t:'The bathroom',d:'Marble-look walls, a shower and a backlit mirror.',l:['Shower','Backlit mirror and basin'],img:[['bathroom-v2.jpg','Bathroom with shower and backlit mirror']]}
-];
-const all=[['hero-sunset-v2.jpg','Terrace at sunset'],['sitout-v2.jpg','Sit-out on the terrace'],...rooms.flatMap(r=>r.img)];
-let room=0,shot=0,front=$('#stageA'),back=$('#stageB');
-$('#tabs').innerHTML=rooms.map((r,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}">${r.k}</button>`).join('');
-function show(){const r=rooms[room],[f,a]=r.img[shot];back.src='img/'+f;back.alt=a;back.classList.remove('out');front.classList.add('out');[front,back]=[back,front];
- $('#count').textContent=(shot+1)+' / '+r.img.length;$('#roomTitle').textContent=r.t;$('#roomText').textContent=r.d;$('#roomList').innerHTML=r.l.map(x=>`<li>${x}</li>`).join('');
- $('#dots').innerHTML=r.img.length>1?r.img.map((_,i)=>`<button aria-label="Photo ${i+1}" aria-current="${i==shot}" data-s="${i}"></button>`).join(''):'';
- document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-selected',i==room));}
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;room=+b.dataset.i;shot=0;show()});
-$('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;shot=+b.dataset.s;show()});
-$('#stage').addEventListener('click',()=>openLb(all.findIndex(a=>a[0]==rooms[room].img[shot][0])));
-show();
-
-// terrace clock
-const moods=['Sun through the green pergola. Bring your chai out here.','Golden hour: the sky turns pink over the trees. A lovely time for photos.'];
-const tImgs=document.querySelectorAll('#tframe img'),ticks=document.querySelectorAll('.ticks button');
-function setT(i){tImgs.forEach((im,j)=>im.classList.toggle('on',j==i));ticks.forEach((b,j)=>b.classList.toggle('on',j==i));$('#clock').value=i;$('#mood').textContent=moods[i];
- $('#terrace').style.background=['#13234a','#2b1f3f','#070e22'][i];}
-$('#clock').addEventListener('input',e=>setT(+e.target.value));ticks.forEach(b=>b.addEventListener('click',()=>setT(+b.dataset.i)));
-
-// party planner
-const occs=['Birthday','Anniversary','Get-together','Kitty party','Small celebration'];let occ='Birthday';
-$('#occ').innerHTML=occs.map(o=>`<button aria-pressed="${o==occ}">${o}</button>`).join('');
-$('#occ').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;occ=b.textContent;document.querySelectorAll('#occ button').forEach(x=>x.setAttribute('aria-pressed',x==b));msg()});
-$('#seats').innerHTML='<i></i>'.repeat(20);
-function msg(){const g=+$('#guests').value;$('#gOut').textContent=g;document.querySelectorAll('#seats i').forEach((s,i)=>s.classList.toggle('on',i<g));
- const d=$('#date').value?new Date($('#date').value+'T00:00').toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}):'(date to be decided)';
- $('#msg').textContent=`Hi! I'd like to book the terrace at Luxury Terrace Studio for a ${occ.toLowerCase()} with about ${g} guests on ${d}. Could you share the price and timings? We understand music ends at 11 pm. Thanks!`;
- $('#wa').href='https://wa.me/919811683454?text='+encodeURIComponent($('#msg').textContent);}
-$('#guests').addEventListener('input',msg);$('#date').addEventListener('change',msg);
-try{$('#date').min=new Date().toISOString().slice(0,10)}catch(e){}
-msg();
-$('#copy').addEventListener('click',async()=>{const b=$('#copy');try{await navigator.clipboard.writeText($('#msg').textContent);b.textContent='Copied ✓'}catch(e){b.textContent='Select the text to copy'}setTimeout(()=>b.textContent='Copy message',2200)});
-
-// gallery
-$('#strip').innerHTML=all.map(([f,a],i)=>`<button data-i="${i}" aria-label="Open photo: ${a}"><img src="img/${f}" alt="${a}" loading="lazy"></button>`).join('');
-$('#strip').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openLb(+b.dataset.i)});
-const step=d=>$('#strip').scrollBy({left:d*($('#strip').clientWidth*.8),behavior:'smooth'});
-$('#gp').addEventListener('click',()=>step(-1));$('#gn').addEventListener('click',()=>step(1));
-
-// lightbox
-let li=0;function openLb(i){li=(i+all.length)%all.length;$('#lbImg').src='img/'+all[li][0];$('#lbImg').alt=all[li][1];$('#lbCap').textContent=all[li][1]+' · '+(li+1)+'/'+all.length;$('#lb').classList.add('open');$('#lbX').focus()}
-const closeLb=()=>$('#lb').classList.remove('open');
-$('#lbX').addEventListener('click',closeLb);$('#lbP').addEventListener('click',()=>openLb(li-1));$('#lbN').addEventListener('click',()=>openLb(li+1));
-$('#lb').addEventListener('click',e=>{if(e.target.id=='lb')closeLb()});
-document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('open'))return;if(e.key=='Escape')closeLb();if(e.key=='ArrowLeft')openLb(li-1);if(e.key=='ArrowRight')openLb(li+1)});
-
-
-setT(0);
-
-
-// quiz
-const Q=[['who',"Who's coming?",['Couple','Family','Friends','Solo']],['vibe',"What's the vibe?",['Relax','Celebrate','Work trip']],['n','How many nights?',['1','2–3','4+']]];
-const ans={who:'Couple',vibe:'Relax',n:'2–3'};
-$('#qs').innerHTML=Q.map(([k,t,o])=>`<div class="q"><b>${t}</b><div class="chips" data-k="${k}">${o.map(x=>`<button aria-pressed="${ans[k]==x}">${x}</button>`).join('')}</div></div>`).join('');
-$('#qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.parentNode;ans[c.dataset.k]=b.textContent;c.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));plan()});
-const tips={who:{Couple:'A king bed and a private terrace, just for the two of you.',Family:'Sleeps 3: the king bed plus a mattress on the window seat. Your own kitchen makes simple meals easy.',Friends:'Up to 3 can stay over. Inviting more people? Add a terrace evening for up to 20.',Solo:'Your own kitchen and free parking make a solo stay easy.'},
- vibe:{Relax:['Watch the sunset from the terrace with chai.','Take a morning walk in RBI Enclave District Park, 5 minutes away.'],Celebrate:['Book the terrace party add-on: up to 20 guests, music until 11 pm.','After dark the fairy lights make the best photos.'],'Work trip':['A quiet studio to work from.','Take your calls from the terrace sit-out.']},
- n:{'1':'Arrive before sunset to catch golden hour.','2–3':'Enough time for a sunrise, a sunset and a fairy-lit night on the terrace.','4+':'The kitchen and washing machine make a longer stay easy. Check Airbnb for the price over your dates.'}};
-const titles={Relax:'Your slow-and-easy stay',Celebrate:'Your celebration stay','Work trip':'Your work-friendly stay'};
-function plan(){$('#rT').textContent=`${titles[ans.vibe]} for ${ans.who=='Solo'?'one':ans.who.toLowerCase()}`;
- $('#rL').innerHTML=[tips.who[ans.who],...tips.vibe[ans.vibe],tips.n[ans.n]].map(x=>`<li>${x}</li>`).join('')}
-plan();
-
-// reviews
-const cats=[['Accuracy',4.9],['Check-in',4.9],['Communication',4.9],['Cleanliness',4.8],['Location',4.7],['Value',4.7]];
-$('#bars').innerHTML=cats.map(([c,v])=>`<div class="bar"><span>${c}</span><div><i data-w="${v/5*100}"></i></div><span>${v}</span></div>`).join('');
-
-// faq
-const faq=[['How many people can stay?','Up to 3 guests in the studio, on one king bed, plus an extra mattress laid on the window seat for the third guest.'],['Is the terrace private?','Yes. Only guests of the studio can use it.'],['Can I host a party?','Yes, for up to 20 guests at an extra cost. Music ends at 11 pm. Use the planner above to send us an enquiry.'],['Is there parking?','Yes, there is free parking on the premises.'],['What does it cost?','Prices change by date and are not negotiable. Choose your dates on Airbnb to see the exact price.'],['How do I book?','All bookings go through Airbnb, which gives you its usual payment protection and support.']];
-$('#faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
-
-// scroll effects
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');e.target.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-const onScroll=()=>{const y=scrollY;$('#nav').classList.toggle('solid',y>innerHeight*.6);$('#sticky').classList.toggle('show',y>innerHeight*.9)};
-addEventListener('scroll',onScroll,{passive:true});onScroll();
-}
+const ims=document.querySelectorAll('.tframe img'),bs=document.querySelectorAll('.tabs button');
+bs.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;ims.forEach((m,j)=>m.classList.toggle('on',j==i));bs.forEach((x,j)=>x.classList.toggle('on',j==i));}));
 </script>
 </body>
 </html>
