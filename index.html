@@ -162,7 +162,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
 </nav>
 
 <header class="hero" id="top">
-  <img id="heroImg" src="img/hero-sunset.jpg" alt="Private terrace with pergola, palms and a Delhi sunset">
+  <img id="heroImg" src="img/hero-sunset-v2.jpg" alt="Private terrace with pergola, palms and a Delhi sunset">
   <div class="in">
     <h1>The sky is your<br>living room.</h1>
     <p>A cosy studio with a private rooftop terrace in West Delhi.</p>
@@ -207,8 +207,8 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
 <section class="band terrace" id="terrace">
   <div class="wrap tgrid">
     <div class="tframe" id="tframe">
-      <img src="img/sitout.jpg" alt="Terrace by day under the green pergola" class="on">
-      <img src="img/hero-sunset.jpg" alt="Terrace at sunset">
+      <img src="img/sitout-v2.jpg" alt="Terrace by day under the green pergola" class="on">
+      <img src="img/hero-sunset-v2.jpg" alt="Terrace at sunset">
     </div>
     <div>
       <h2>One terrace, day to sunset</h2>
@@ -293,7 +293,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
     <div class="reveal">
       <h2>Find us in West Delhi</h2>
       <p class="lead">A quiet residential pocket, a 5-minute walk from RBI Enclave District Park, which is good for a morning walk. Airbnb shares the exact address once you book.</p>
-      <img src="img/sitout.jpg" alt="Sit-out on the terrace with two chairs" style="border-radius:22px;margin-top:18px;aspect-ratio:4/3;object-fit:cover;width:100%">
+      <img src="img/sitout-v2.jpg" alt="Sit-out on the terrace with two chairs" style="border-radius:22px;margin-top:18px;aspect-ratio:4/3;object-fit:cover;width:100%">
     </div>
     <div class="reveal">
       <h2 style="margin-bottom:12px">Good to know</h2>
@@ -303,7 +303,7 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
 </section>
 
 <section class="close">
-  <img src="img/hero-sunset.jpg" alt="">
+  <img src="img/hero-sunset-v2.jpg" alt="">
   <div class="in">
     <h2>Your evening on the terrace is waiting</h2>
     <p>Pick your dates on Airbnb to see prices.</p>
@@ -321,11 +321,11 @@ footer{padding:26px max(5vw,16px);font-size:14px;color:var(--soft);text-align:ce
 {
 const $=s=>document.querySelector(s);
 const rooms=[
- {k:'Bedroom',t:'The bedroom',d:'A king bed against a teal accent wall with a padded mustard headboard. A marble window seat runs along the window, and the kitchen and bathroom are attached to the bedroom.',l:['King-size storage bed','Window seat that takes an extra mattress for a third guest','Split AC and wall-mounted TV','Wardrobes and a bedside table'],img:[['bedroom.jpg','Bedroom with king bed, AC and TV'],['bedroom-2.jpg','King bed with padded headboard']]},
- {k:'Kitchen',t:'Your own kitchen',d:'A bright modular kitchen in blush pink, with a granite counter and a window over the trees.',l:['Two-burner gas stove and sink','Double-door fridge'],img:[['kitchen.jpg','Pink modular kitchen in morning light']]},
- {k:'Bathroom',t:'The bathroom',d:'Marble-look walls, a shower and a backlit mirror.',l:['Shower','Backlit mirror and basin'],img:[['bathroom.jpg','Bathroom with shower and backlit mirror']]}
+ {k:'Bedroom',t:'The bedroom',d:'A king bed against a teal accent wall with a padded mustard headboard. A marble window seat runs along the window, and the kitchen and bathroom are attached to the bedroom.',l:['King-size storage bed','Window seat that takes an extra mattress for a third guest','Split AC and wall-mounted TV','Wardrobes and a bedside table'],img:[['bedroom-v2.jpg','Bedroom with king bed, AC and TV'],['bedroom-2-v2.jpg','King bed with padded headboard']]},
+ {k:'Kitchen',t:'Your own kitchen',d:'A bright modular kitchen in blush pink, with a granite counter and a window over the trees.',l:['Two-burner gas stove and sink','Double-door fridge'],img:[['kitchen-v2.jpg','Pink modular kitchen in morning light']]},
+ {k:'Bathroom',t:'The bathroom',d:'Marble-look walls, a shower and a backlit mirror.',l:['Shower','Backlit mirror and basin'],img:[['bathroom-v2.jpg','Bathroom with shower and backlit mirror']]}
 ];
-const all=[['hero-sunset.jpg','Terrace at sunset'],['sitout.jpg','Sit-out on the terrace'],...rooms.flatMap(r=>r.img)];
+const all=[['hero-sunset-v2.jpg','Terrace at sunset'],['sitout-v2.jpg','Sit-out on the terrace'],...rooms.flatMap(r=>r.img)];
 let room=0,shot=0,front=$('#stageA'),back=$('#stageB');
 $('#tabs').innerHTML=rooms.map((r,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}">${r.k}</button>`).join('');
 function show(){const r=rooms[room],[f,a]=r.img[shot];back.src='img/'+f;back.alt=a;back.classList.remove('out');front.classList.add('out');[front,back]=[back,front];
